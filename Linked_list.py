@@ -1,11 +1,12 @@
-class ListNode:
-    def __init__(self, val: int = 0,next: 'ListNode' = None):
+# Linked_List
+class Node:
+    def __init__ (self, val: int, next: "Node" = None):
         self.val = val
         self.next = next
 
-head = ListNode(10)
-head.next = ListNode(20)
-head.next.next = ListNode(30)
+head = Node(10)
+head.next = Node(20)
+head.next.next = Node(30)
 
 #traversal
 current = head
@@ -13,8 +14,8 @@ while current is not None:
     print(current.val)
     current = current.next
 
-#searching
-def contains(head, target):
+#Searching
+def contains(head,target):
     current = head
     while current is not None:
         if current.val == target:
@@ -23,13 +24,13 @@ def contains(head, target):
     return False
 
 #Insertion at start
-new_node = ListNode(5)
+new_node=Node(90)
 new_node.next = head
-head = new_node 
+head = new_node
 
-#Insertion at End
+#Insertion at end
 def insert_at_end(head, val):
-    new_node = ListNode(val)
+    new_node = Node(val)
     if head is None:
         return new_node
     current = head
@@ -38,33 +39,51 @@ def insert_at_end(head, val):
     current.next = new_node
     return head
 
-#Insertion at arbitrary position
-def insert_after(current, val):
-    new_node = ListNode(val)
+
+#Insertion at specific position
+def insert_at_pos(current, val):
+    new_node = Node(val)
+    if current is None:
+        return new_node
     new_node.next = current.next
     current.next = new_node
+    return current
 
-#Deleting the first node
 
+#Deleting first node
 if head is not None:
     head = head.next
 
-#Deleting a node by value
-def delete_node(head, target):
-    if head is None:
-        return None
-    if head.val == target:
-        return head.next
-    current = head
-    while current.next is not None and current.next.val != target:
-        current = current.next
-    if current.next is not None:
-        current.next = current.next.next
-    return head
+#Deleting first by value
+def delete_by_value(head, target):
+    dummy = Node(0)
+    dummy.next = head
+    current = dummy
 
-#Delete all occurences of the target value
-def delete_all(head, target):
-    dummy = ListNode(0, head)
+    while current.next is not None:
+        if current.next.val == target:
+            current.next = current.next.next
+            break 
+        current = current.next
+
+    return dummy.next
+
+#deleting first occurence by value
+def delete_f(head,target):
+    dummy = Node(0)
+    dummy.next = head
+    current = dummy
+
+    while current.next is not None:
+        if current.next.val == target:
+            current.next = current.next.next
+            break
+        current = current.next 
+
+#deleting all occurences by value
+def delete_all(head,target):
+    dummy = Node(0,head)
+    dummy.next = head
     current = dummy
 
     while current.next is not None:
@@ -73,47 +92,6 @@ def delete_all(head, target):
         else:
             current = current.next
     return dummy.next
-
-
-#Double Linked List
-class DoubleyListNode:
-    def __init__(self,val: int):
-        self.val = val
-        self.next = None
-        self.prev = None
-
-#Circular Linked List
-class CircularListNode:
-    def __init__(self, val:int):
-        self.val =val
-        self.next = self #Inititally points to itself
-
-#Reverse a linked list
-def reverse(head):
-    prev = None
-    curr= head
-
-    while curr is not None:
-        nxt = curr.next
-        curr.next = prev
-        prev = curr
-        curr = nxt
-
-    return prev
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
